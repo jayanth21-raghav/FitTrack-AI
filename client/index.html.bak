@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Smart Fitness Tracker & Diet Planner</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark gym-navbar">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#dashboard"><i class="fas fa-dumbbell"></i> FitTrack AI</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#dashboard" id="nav-dashboard">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#workouts" id="nav-workouts">Workouts</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#meals" id="nav-meals">Meals</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#ai-models" id="nav-ai">AI Gym Models</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#diet-plan" id="nav-diet">Diet Plan</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#profile" id="nav-profile">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" id="logout-btn">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Auth Container -->
+    <div id="auth-container" class="container-fluid auth-container-gym">
+        <div class="row min-vh-100">
+            <!-- Left side - Hero Image Carousel -->
+            <div class="col-lg-6 d-none d-lg-block hero-section gym-hero">
+                <div id="gymImageCarousel" class="carousel slide h-100" data-bs-ride="carousel">
+                        <div class="carousel-inner h-100">
+                        <div class="carousel-item active h-100">
+                            <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Gym workout" class="d-block w-100 h-100">
+                        </div>
+                        <div class="carousel-item h-100">
+                            <img src="https://images.unsplash.com/photo-1517836357463-d25ddfcbf042?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Gym training" class="d-block w-100 h-100">
+                        </div>
+                        <div class="carousel-item h-100">
+                            <img src="https://images.unsplash.com/photo-1516438901601-2e06ee005f84?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Weightlifting" class="d-block w-100 h-100">
+                        </div>
+                        <div class="carousel-item h-100">
+                            <img src="https://images.unsplash.com/photo-1521575107034-e3fb11b318e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Fitness motivation" class="d-block w-100 h-100">
+                        </div>
+                        <!-- Local legend slides -->
+                        <div class="carousel-item h-100">
+                            <img src="images/cbum.svg" alt="Cbum" class="d-block w-100 h-100">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>Cbum</h5>
+                                <p>Classic physique champion inspiration.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item h-100">
+                            <img src="images/arnold.svg" alt="Arnold" class="d-block w-100 h-100">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>Arnold</h5>
+                                <p>Bodybuilding legend and motivational icon.</p>
+                            </div>
+                        </div>
+                        <div class="carousel-item h-100">
+                            <img src="images/ronnie.svg" alt="Ronnie Coleman" class="d-block w-100 h-100">
+                            <div class="carousel-caption d-none d-md-block">
+                                <h5>Ronnie Coleman</h5>
+                                <p>8x Mr. Olympia champion and bodybuilding icon.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#gymImageCarousel" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon"></span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#gymImageCarousel" data-bs-slide="next">
+                        <span class="carousel-control-next-icon"></span>
+                    </button>
+                </div>
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <h1 class="hero-title">Transform Your Life with AI</h1>
+                    <p class="hero-subtitle">Get personalized workout plans and diet recommendations powered by artificial intelligence</p>
+                    <div class="hero-features">
+                        <div class="feature-item">
+                            <i class="fas fa-dumbbell"></i>
+                            <span>Smart Workouts</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-utensils"></i>
+                            <span>AI Diet Plans</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-chart-line"></i>
+                            <span>Progress Tracking</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right side - Login Form -->
+            <div class="col-lg-6 col-md-12 d-flex align-items-center justify-content-center">
+                <div class="auth-card-wrapper">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <div class="text-center mb-4">
+                                <img src="images/favicon.svg" alt="FitTrack AI Logo" class="logo-img">
+                                <h2 class="card-title">Welcome to FitTrack AI</h2>
+                                <p class="text-muted">Your AI-powered fitness companion</p>
+                            </div>
+                            <ul class="nav nav-pills mb-3" id="auth-tabs" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="user-login-tab" data-bs-toggle="pill" data-bs-target="#user-login" type="button">User Login</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="user-signup-tab" data-bs-toggle="pill" data-bs-target="#user-signup" type="button">Sign Up</button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="admin-login-tab" data-bs-toggle="pill" data-bs-target="#admin-login" type="button">Admin Login</button>
+                                </li>
+                            </ul>
+
+                        <!-- Tab Content -->
+                        <div class="tab-content" id="auth-content">
+                            <!-- User Login -->
+                            <div class="tab-pane fade show active" id="user-login" role="tabpanel">
+                                <form id="user-login-form">
+                                    <div class="mb-3">
+                                        <label for="user-login-email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="user-login-email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="user-login-password" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="user-login-password" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-primary w-100">Login</button>
+                                </form>
+                            </div>
+... (backup truncated)

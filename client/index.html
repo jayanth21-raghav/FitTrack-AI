@@ -1,0 +1,1289 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="FitTrack AI is a modern fitness tracker and AI diet planner for workouts, nutrition, and personalized performance insights."><meta name="theme-color" content="#070913"><title>FitTrack AI — Smart Fitness Tracker & Diet Planner</title><link rel="icon" type="image/svg+xml" href="images/favicon.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet"><link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.min.css"><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"><link rel="stylesheet" href="css/styles.css"></head><body><nav class="navbar navbar-expand-lg navbar-dark gym-navbar"><div class="container-fluid"><a class="navbar-brand" href="#dashboard"><i class="fas fa-dumbbell"></i> FitTrack AI</a><button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"><span class="navbar-toggler-icon"></span></button><div class="collapse navbar-collapse" id="navbarNav"><ul class="navbar-nav ms-auto"><li class="nav-item"><a class="nav-link" href="#dashboard" id="nav-dashboard">Dashboard</a></li><li class="nav-item"><a class="nav-link" href="#workouts" id="nav-workouts">Workouts</a></li><li class="nav-item"><a class="nav-link" href="#meals" id="nav-meals">Meals</a></li><li class="nav-item"><a class="nav-link" href="#ai-models" id="nav-ai">AI Gym Models</a></li><li class="nav-item"><a class="nav-link" href="#diet-plan" id="nav-diet">Diet Plan</a></li><li class="nav-item"><a class="nav-link" href="#profile" id="nav-profile">Profile</a></li><li class="nav-item d-none" id="nav-admin-item"><a class="nav-link" href="#admin" id="nav-admin">Admin</a></li><li class="nav-item"><a class="nav-link" href="#" id="logout-btn">Logout</a></li></ul></div></div></nav><div id="auth-container" class="container-fluid auth-container-gym"><div class="row min-vh-100"><div class="col-lg-6 hero-section gym-hero"><div id="gymImageCarousel" class="carousel slide h-100" data-bs-ride="carousel"><div class="carousel-inner h-100"><div class="carousel-item active h-100"><img src="images/cbum.jpg" alt="Cbum" class="d-block w-100 h-100"><div class="carousel-caption d-none d-md-block"><h5>Cbum</h5><p>Classic physique champion inspiration.</p></div></div><div class="carousel-item h-100"><img src="https://images.unsplash.com/photo-1517836357463-d25ddfcbf042?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Gym training" class="d-block w-100 h-100"></div><div class="carousel-item h-100"><img src="https://images.unsplash.com/photo-1516438901601-2e06ee005f84?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Weightlifting" class="d-block w-100 h-100"></div><div class="carousel-item h-100"><img src="https://images.unsplash.com/photo-1521575107034-e3fb11b318e2?ixlib=rb-4.0.3&auto=format&fit=crop&w=1000&q=80" alt="Fitness motivation" class="d-block w-100 h-100"></div><div class="carousel-item h-100"><img src="images/cbum.jpg" alt="Cbum" class="d-block w-100 h-100"><div class="carousel-caption d-none d-md-block"><h5>Cbum</h5><p>Classic physique champion inspiration.</p></div></div><div class="carousel-item h-100"><img src="images/arnold.jpg" alt="Arnold" class="d-block w-100 h-100"><div class="carousel-caption d-none d-md-block"><h5>Arnold</h5><p>Bodybuilding legend and motivational icon.</p></div></div><div class="carousel-item h-100"><img src="images/ronnie.webp" alt="Ronnie Coleman" class="d-block w-100 h-100"><div class="carousel-caption d-none d-md-block"><h5>Ronnie Coleman</h5><p>8x Mr. Olympia champion and bodybuilding icon.</p></div></div><div class="carousel-item h-100"><img src="images/strongman.avif" alt="Strongman Weightlifting" class="d-block w-100 h-100"><div class="carousel-caption d-none d-md-block"><h5>Strongman Training</h5><p>Professional weightlifting strength and power.</p></div></div><div class="carousel-item h-100"><img src="images/motivation.jpg" alt="Fitness Motivation" class="d-block w-100 h-100"><div class="carousel-caption d-none d-md-block"><h5>Motivation</h5><p>Never stop pushing for your goals.</p></div></div></div><button class="carousel-control-prev" type="button" data-bs-target="#gymImageCarousel" data-bs-slide="prev"><span class="carousel-control-prev-icon"></span></button><button class="carousel-control-next" type="button" data-bs-target="#gymImageCarousel" data-bs-slide="next"><span class="carousel-control-next-icon"></span></button></div><div class="hero-overlay"></div><div class="hero-content"><h1 class="hero-title">Transform Your Life with AI</h1><p class="hero-subtitle">Get personalized workout plans and diet recommendations powered by artificial intelligence</p><div class="hero-features"><div class="feature-item"><i class="fas fa-dumbbell"></i><span>Smart Workouts</span></div><div class="feature-item"><i class="fas fa-utensils"></i><span>AI Diet Plans</span></div><div class="feature-item"><i class="fas fa-chart-line"></i><span>Progress Tracking</span></div></div></div></div><div class="col-lg-6 col-md-12 d-flex align-items-center justify-content-center"><div class="auth-card-wrapper"><div class="card shadow"><div class="card-body"><div class="text-center mb-4"><img src="images/favicon.svg" alt="FitTrack AI Logo" class="logo-img"><h2 class="card-title">Welcome to FitTrack AI</h2><p class="text-muted">Your AI-powered fitness companion</p></div><ul class="nav nav-pills mb-3" id="auth-tabs" role="tablist"><li class="nav-item" role="presentation"><button class="nav-link active" id="user-login-tab" data-bs-toggle="pill" data-bs-target="#user-login" type="button">User Login</button></li><li class="nav-item" role="presentation"><button class="nav-link" id="user-signup-tab" data-bs-toggle="pill" data-bs-target="#user-signup" type="button">Sign Up</button></li><li class="nav-item" role="presentation"><button class="nav-link" id="admin-login-tab" data-bs-toggle="pill" data-bs-target="#admin-login" type="button">Admin Login</button></li></ul><div class="tab-content" id="auth-content"><div class="tab-pane fade show active" id="user-login" role="tabpanel"><form id="user-login-form"><div class="mb-3"><label for="user-login-email" class="form-label">Email</label><input type="email" class="form-control" id="user-login-email" required></div><div class="mb-3"><label for="user-login-password" class="form-label">Password</label><input type="password" class="form-control" id="user-login-password" required></div><button type="submit" class="btn btn-primary w-100">Login</button></form></div>
+
+                            <!-- User Sign Up -->
+                            <div class="tab-pane fade" id="user-signup" role="tabpanel">
+                                <form id="user-signup-form">
+                                    <div class="mb-3">
+                                        <label for="signup-name" class="form-label">Full Name</label>
+                                        <input type="text" class="form-control" id="signup-name" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="signup-email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="signup-email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="signup-password" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="signup-password" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="signup-age" class="form-label">Age</label>
+                                        <input type="number" class="form-control" id="signup-age" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="signup-goal" class="form-label">Fitness Goal</label>
+                                        <select class="form-select" id="signup-goal" required>
+                                            <option value="">Select a goal</option>
+                                            <option value="weight-loss">Weight Loss</option>
+                                            <option value="muscle-gain">Muscle Gain</option>
+                                            <option value="maintenance">Maintenance</option>
+                                            <option value="endurance">Endurance</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-success w-100">Sign Up</button>
+                                </form>
+                            </div>
+
+                            <!-- Admin Login -->
+                            <div class="tab-pane fade" id="admin-login" role="tabpanel">
+                                <form id="admin-login-form">
+                                    <div class="mb-3">
+                                        <label for="admin-email" class="form-label">Admin Email</label>
+                                        <input type="email" class="form-control" id="admin-email" required>
+                                    </div>
+                                    <div class="mb-3">
+                                        <label for="admin-password" class="form-label">Password</label>
+                                        <input type="password" class="form-control" id="admin-password" required>
+                                    </div>
+                                    <button type="submit" class="btn btn-danger w-100">Admin Login</button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App Container (Hidden until authenticated) -->
+    <div id="app-container" style="display: none;">
+        <!-- Dashboard -->
+        <div id="dashboard" class="page-section container mt-5" style="display: none;">
+            <div class="dashboard-header">
+                <h2><i class="fas fa-tachometer-alt"></i> Your Fitness Dashboard</h2>
+                <p class="text-muted">Track your progress and stay motivated on your fitness journey</p>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-md-3 mb-4">
+                    <div class="card dashboard-card calories-card">
+                        <div class="card-body text-center">
+                            <div class="card-icon">
+                                <i class="fas fa-fire"></i>
+                            </div>
+                            <h5 class="card-title">Today's Calories</h5>
+                            <p class="card-text display-4" id="today-calories">0</p>
+                            <small class="text-muted">/ 2000 cal</small>
+                            <div class="progress mt-3">
+                                <div class="progress-bar bg-warning" id="calories-progress" role="progressbar" style="width: 0%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card dashboard-card workouts-card">
+                        <div class="card-body text-center">
+                            <div class="card-icon">
+                                <i class="fas fa-dumbbell"></i>
+                            </div>
+                            <h5 class="card-title">Workouts This Week</h5>
+                            <p class="card-text display-4" id="weekly-workouts">0</p>
+                            <small class="text-muted">sessions</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card dashboard-card weight-card">
+                        <div class="card-body text-center">
+                            <div class="card-icon">
+                                <i class="fas fa-weight"></i>
+                            </div>
+                            <h5 class="card-title">Current Weight</h5>
+                            <p class="card-text display-4" id="current-weight">--</p>
+                            <small class="text-muted">kg</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card dashboard-card goal-card">
+                        <div class="card-body text-center">
+                            <div class="card-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <h5 class="card-title">Goal Progress</h5>
+                            <div class="progress-circle" id="goal-progress-circle">
+                                <span class="progress-text">0%</span>
+                            </div>
+                            <small class="text-muted">towards your goal</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions Row -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card quick-actions-card">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-bolt"></i> Quick Actions</h5>
+                            <div class="quick-actions">
+                                <button class="btn btn-outline-primary action-btn" onclick="showPage('workouts')">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <span>Log Workout</span>
+                                </button>
+                                <button class="btn btn-outline-success action-btn" onclick="showPage('meals')">
+                                    <i class="fas fa-utensils"></i>
+                                    <span>Log Meal</span>
+                                </button>
+                                <button class="btn btn-outline-info action-btn" onclick="showPage('diet-plan')">
+                                    <i class="fas fa-brain"></i>
+                                    <span>AI Diet Plan</span>
+                                </button>
+                                <button class="btn btn-outline-warning action-btn" onclick="showPage('profile')">
+                                    <i class="fas fa-user-edit"></i>
+                                    <span>Update Profile</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Legend Spotlight -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card legend-card shadow-sm">
+                        <div class="row g-0 align-items-center">
+                            <div class="col-md-4">
+                                <img src="images/ronnie.webp" alt="Ronnie Coleman" class="img-fluid rounded-start legend-img">
+                            </div>
+                            <div class="col-md-8">
+                                <div class="card-body">
+                                    <h5 class="card-title"><i class="fas fa-medal"></i> Legend Spotlight: Ronnie Coleman</h5>
+                                    <p class="card-text">“Everybody wants to be a bodybuilder, but nobody wants to lift no heavy-ass weights.”</p>
+                                    <p class="text-muted mb-0">8x Mr. Olympia champion and strength icon for gym motivation.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Motivation Section -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card motivation-card">
+                        <div class="card-body text-center">
+                            <h5 class="card-title"><i class="fas fa-star"></i> Daily Motivation</h5>
+                            <blockquote class="blockquote">
+                                <p id="motivation-quote" class="mb-0">"The only bad workout is the one that didn't happen."</p>
+                                <footer class="blockquote-footer">Unknown</footer>
+                            </blockquote>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Activity Section -->
+            <div class="row mt-4">
+                <div class="col-lg-6 mb-4">
+                    <div class="card recent-activity-card">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-history"></i> Recent Activity</h5>
+                            <div id="recent-activity" class="activity-list">
+                                <div class="activity-item">
+                                    <div class="activity-icon">🏃</div>
+                                    <div class="activity-content">
+                                        <h6>Cardio Workout</h6>
+                                        <p>30 minutes • 2 hours ago</p>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">🍎</div>
+                                    <div class="activity-content">
+                                        <h6>Breakfast Logged</h6>
+                                        <p>Oatmeal with berries • 4 hours ago</p>
+                                    </div>
+                                </div>
+                                <div class="activity-item">
+                                    <div class="activity-icon">🏆</div>
+                                    <div class="activity-content">
+                                        <h6>Goal Achieved</h6>
+                                        <p>Weekly workout target reached • 1 day ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="card fitness-tips-card">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-lightbulb"></i> Fitness Tips</h5>
+                            <div class="tips-carousel">
+                                <div class="tip-slide active">
+                                    <div class="tip-icon">💧</div>
+                                    <div class="tip-content">
+                                        <h6>Stay Hydrated</h6>
+                                        <p>Drink at least 8 glasses of water daily to maintain optimal performance and recovery.</p>
+                                    </div>
+                                </div>
+                                <div class="tip-slide">
+                                    <div class="tip-icon">😴</div>
+                                    <div class="tip-content">
+                                        <h6>Get Quality Sleep</h6>
+                                        <p>Aim for 7-9 hours of sleep per night. Sleep is when your body repairs and builds muscle.</p>
+                                    </div>
+                                </div>
+                                <div class="tip-slide">
+                                    <div class="tip-icon">🥗</div>
+                                    <div class="tip-content">
+                                        <h6>Balanced Nutrition</h6>
+                                        <p>Include protein, carbs, and healthy fats in every meal for sustained energy throughout the day.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="tip-navigation mt-3">
+                                <button class="btn btn-sm btn-outline-primary" onclick="prevTip()">‹</button>
+                                <span class="tip-indicator">1 / 3</span>
+                                <button class="btn btn-sm btn-outline-primary" onclick="nextTip()">›</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Weekly Progress Chart -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card progress-chart-card">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-chart-line"></i> Weekly Progress</h5>
+                            <div class="progress-chart">
+                                <div class="chart-header">
+                                    <span>Workouts</span>
+                                    <span>Calories Burned</span>
+                                    <span>Meals Logged</span>
+                                </div>
+                                <div class="chart-bars">
+                                    <div class="chart-bar">
+                                        <div class="bar-fill" style="height: 70%"></div>
+                                        <span class="bar-label">Mon</span>
+                                    </div>
+                                    <div class="chart-bar">
+                                        <div class="bar-fill" style="height: 85%"></div>
+                                        <span class="bar-label">Tue</span>
+                                    </div>
+                                    <div class="chart-bar">
+                                        <div class="bar-fill" style="height: 60%"></div>
+                                        <span class="bar-label">Wed</span>
+                                    </div>
+                                    <div class="chart-bar">
+                                        <div class="bar-fill" style="height: 90%"></div>
+                                        <span class="bar-label">Thu</span>
+                                    </div>
+                                    <div class="chart-bar">
+                                        <div class="bar-fill" style="height: 75%"></div>
+                                        <span class="bar-label">Fri</span>
+                                    </div>
+                                    <div class="chart-bar">
+                                        <div class="bar-fill" style="height: 80%"></div>
+                                        <span class="bar-label">Sat</span>
+                                    </div>
+                                    <div class="chart-bar">
+                                        <div class="bar-fill" style="height: 65%"></div>
+                                        <span class="bar-label">Sun</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Upcoming Goals & Challenges -->
+            <div class="row mt-4">
+                <div class="col-lg-6 mb-4">
+                    <div class="card goals-card">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-target"></i> Upcoming Goals</h5>
+                            <div class="goals-list">
+                                <div class="goal-item">
+                                    <div class="goal-progress">
+                                        <div class="progress-bar" style="width: 75%"></div>
+                                    </div>
+                                    <div class="goal-content">
+                                        <h6>Lose 5kg this month</h6>
+                                        <p>3.75kg completed • 7 days left</p>
+                                    </div>
+                                </div>
+                                <div class="goal-item">
+                                    <div class="goal-progress">
+                                        <div class="progress-bar" style="width: 60%"></div>
+                                    </div>
+                                    <div class="goal-content">
+                                        <h6>Complete 20 workouts</h6>
+                                        <p>12 completed • 8 remaining</p>
+                                    </div>
+                                </div>
+                                <div class="goal-item">
+                                    <div class="goal-progress">
+                                        <div class="progress-bar" style="width: 40%"></div>
+                                    </div>
+                                    <div class="goal-content">
+                                        <h6>Run 50km total</h6>
+                                        <p>20km completed • 30km to go</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-6 mb-4">
+                    <div class="card challenges-card">
+                        <div class="card-body">
+                            <h5 class="card-title"><i class="fas fa-trophy"></i> Active Challenges</h5>
+                            <div class="challenges-list">
+                                <div class="challenge-item">
+                                    <div class="challenge-badge">🔥</div>
+                                    <div class="challenge-content">
+                                        <h6>30-Day Fitness Challenge</h6>
+                                        <p>Day 12 of 30 • 18 days remaining</p>
+                                        <div class="challenge-progress">
+                                            <div class="progress-bar" style="width: 40%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="challenge-item">
+                                    <div class="challenge-badge">🥗</div>
+                                    <div class="challenge-content">
+                                        <h6>Healthy Eating Streak</h6>
+                                        <p>7 days in a row • Keep it up!</p>
+                                        <div class="challenge-progress">
+                                            <div class="progress-bar" style="width: 100%"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="btn btn-primary btn-sm mt-3">Join New Challenge</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Workouts -->
+        <div id="workouts" class="page-section container mt-5" style="display: none;">
+            <div class="section-header">
+                <h2><i class="fas fa-dumbbell"></i> Workout Tracker</h2>
+                <p class="text-muted">Log your workouts and track your fitness progress</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card workout-form-card">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-plus-circle"></i> Log New Workout</h3>
+                            <form id="workout-form" class="mt-4">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="workout-type" class="form-label">
+                                            <i class="fas fa-list"></i> Workout Type
+                                        </label>
+                                        <select class="form-select" id="workout-type" required>
+                                            <option value="">Select type</option>
+                                            <option value="cardio">🏃 Cardio</option>
+                                            <option value="strength">💪 Strength Training</option>
+                                            <option value="powerlifting">🏋️ Powerlifting</option>
+                                            <option value="bodybuilding">🏆 Bodybuilding</option>
+                                            <option value="hiit">🔥 HIIT</option>
+                                            <option value="flexibility">🧘 Flexibility</option>
+                                            <option value="mobility">🧘 Mobility</option>
+                                            <option value="sports">⚽ Sports</option>
+                                            <option value="other">🤸 Other</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="workout-duration" class="form-label">
+                                            <i class="fas fa-clock"></i> Duration (minutes)
+                                        </label>
+                                        <input type="number" class="form-control" id="workout-duration" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="workout-intensity" class="form-label">
+                                            <i class="fas fa-fire"></i> Intensity Level
+                                        </label>
+                                        <select class="form-select" id="workout-intensity" required>
+                                            <option value="low">🟢 Low</option>
+                                            <option value="medium">🟡 Medium</option>
+                                            <option value="high">🔴 High</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="workout-calories" class="form-label">
+                                            <i class="fas fa-burn"></i> Calories Burned
+                                        </label>
+                                        <input type="number" class="form-control" id="workout-calories">
+                                    </div>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="workout-notes" class="form-label">
+                                        <i class="fas fa-sticky-note"></i> Notes
+                                    </label>
+                                    <textarea class="form-control" id="workout-notes" rows="3" placeholder="How did the workout feel? Any achievements?"></textarea>
+                                </div>
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-save"></i> Log Workout
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                    <div class="card recent-workouts-card mt-4">
+                        <div class="card-body">
+                            <h3 class="card-title text-white"><i class="fas fa-history text-cyan"></i> Recent Workouts</h3>
+                            <div id="workouts-list" class="workout-list">
+                                <!-- Workouts will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card workout-stats-card">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-chart-bar"></i> This Week</h3>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <div class="stat-icon">🏃</div>
+                                    <div class="stat-content">
+                                        <div class="stat-number" id="weekly-workouts-count">0</div>
+                                        <div class="stat-label">Workouts</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">⏱️</div>
+                                    <div class="stat-content">
+                                        <div class="stat-number" id="weekly-duration">0</div>
+                                        <div class="stat-label">Minutes</div>
+                                    </div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-icon">🔥</div>
+                                    <div class="stat-content">
+                                        <div class="stat-number" id="weekly-calories">0</div>
+                                        <div class="stat-label">Calories</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card workout-types-card mt-4">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-list"></i> Workout Types</h3>
+                            <div class="workout-types-list mt-3">
+                                <div class="mb-3"><h6 class="mb-1">Cardio</h6><p class="mb-0 text-muted">Running, Cycling, Swimming, Rowing, Jump Rope, Stair Climber</p></div>
+                                <div class="mb-3"><h6 class="mb-1">Strength Training</h6><p class="mb-0 text-muted">Squats, Bench Press, Rows, Lunges, Push-ups, Pull-ups</p></div>
+                                <div class="mb-3"><h6 class="mb-1">Powerlifting</h6><p class="mb-0 text-muted">Squat, Bench Press, Deadlift, Accessory Heavy Sets</p></div>
+                                <div class="mb-3"><h6 class="mb-1">Bodybuilding</h6><p class="mb-0 text-muted">Chest Press, Shoulder Raises, Curls, Triceps Extensions, Leg Press</p></div>
+                                <div class="mb-3"><h6 class="mb-1">HIIT</h6><p class="mb-0 text-muted">Burpees, Mountain Climbers, Sprint Intervals, Kettlebell Swings</p></div>
+                                <div class="mb-3"><h6 class="mb-1">Flexibility & Mobility</h6><p class="mb-0 text-muted">Yoga, Dynamic Stretching, Mobility Drills, Foam Rolling</p></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card workout-plans-card mt-4">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-calendar-alt"></i> Workout Plans</h3>
+                            <div class="workout-plans">
+                                <div class="plan-tabs">
+                                    <button type="button" class="plan-tab-btn active" onclick="showWorkoutPlan(event, 'beginner')">Beginner</button>
+                                    <button type="button" class="plan-tab-btn" onclick="showWorkoutPlan(event, 'intermediate')">Intermediate</button>
+                                    <button type="button" class="plan-tab-btn" onclick="showWorkoutPlan(event, 'advanced')">Advanced</button>
+                                </div>
+
+                                <div id="beginner-plan" class="workout-plan-content active">
+                                    <h5>4-Week Beginner Program</h5>
+                                    <div class="workout-day">
+                                        <h6><i class="fas fa-dumbbell"></i> Day 1: Upper Body</h6>
+                                        <ul>
+                                            <li>Push-ups: 3 sets of 8-10 reps</li>
+                                            <li>Dumbbell Shoulder Press: 3 sets of 10 reps</li>
+                                            <li>Bicep Curls: 3 sets of 12 reps</li>
+                                            <li>Tricep Extensions: 3 sets of 12 reps</li>
+                                        </ul>
+                                    </div>
+                                    <div class="workout-day">
+                                        <h6><i class="fas fa-running"></i> Day 2: Cardio</h6>
+                                        <ul>
+                                            <li>Brisk Walking: 20-30 minutes</li>
+                                            <li>Jumping Jacks: 3 sets of 30 seconds</li>
+                                            <li>High Knees: 3 sets of 30 seconds</li>
+                                        </ul>
+                                    </div>
+                                    <div class="workout-day">
+                                        <h6><i class="fas fa-weight"></i> Day 3: Lower Body</h6>
+                                        <ul>
+                                            <li>Squats: 3 sets of 10-12 reps</li>
+                                            <li>Lunges: 3 sets of 8 reps per leg</li>
+                                            <li>Calf Raises: 3 sets of 15 reps</li>
+                                            <li>Glute Bridges: 3 sets of 12 reps</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div id="intermediate-plan" class="workout-plan-content">
+                                    <h5>6-Week Intermediate Program</h5>
+                                    <div class="workout-day">
+                                        <h6><i class="fas fa-dumbbell"></i> Day 1: Push Focus</h6>
+                                        <ul>
+                                            <li>Bench Press: 4 sets of 8-10 reps</li>
+                                            <li>Overhead Press: 4 sets of 8-10 reps</li>
+                                            <li>Dips: 3 sets of 10-12 reps</li>
+                                            <li>Lateral Raises: 3 sets of 12 reps</li>
+                                        </ul>
+                                    </div>
+                                    <div class="workout-day">
+                                        <h6><i class="fas fa-weight"></i> Day 2: Pull Focus</h6>
+                                        <ul>
+                                            <li>Deadlifts: 4 sets of 6-8 reps</li>
+                                            <li>Pull-ups or Lat Pulldowns: 4 sets of 8-10 reps</li>
+                                            <li>Face Pulls: 3 sets of 12 reps</li>
+                                            <li>Bicep Curls: 3 sets of 10 reps</li>
+                                        </ul>
+                                    </div>
+                                    <div class="workout-day">
+                                        <h6><i class="fas fa-running"></i> Day 3: Legs & Cardio</h6>
+                                        <ul>
+                                            <li>Squats: 4 sets of 8-10 reps</li>
+                                            <li>Romanian Deadlifts: 4 sets of 8-10 reps</li>
+                                            <li>Leg Press: 3 sets of 10 reps</li>
+                                            <li>HIIT Cardio: 20 minutes</li>
+                                        </ul>
+                                    </div>
+                                </div>
+
+                                <div id="advanced-plan" class="workout-plan-content">
+                                    <h5>8-Week Advanced Program</h5>
+                                    <div class="workout-day">
+                                        <h6><i class="fas fa-dumbbell"></i> Day 1: Heavy Compound Lifts</h6>
+                                        <ul>
+                                            <li>Squat: 5 sets of 5 reps (heavy)</li>
+                                            <li>Bench Press: 5 sets of 5 reps (heavy)</li>
+                                            <li>Pendlay Row: 4 sets of 6 reps</li>
+                                            <li>Overhead Press: 4 sets of 6 reps</li>
+                                        </ul>
+                                    </div>
+                                    <div class="workout-day">
+                                        <h6><i class="fas fa-weight"></i> Day 2: Olympic Lifts</h6>
+                                        <ul>
+                                            <li>Power Clean: 5 sets of 3 reps</li>
+                                            <li>Front Squat: 4 sets of 6 reps</li>
+                                            <li>Push Press: 4 sets of 6 reps</li>
+                                            <li>Snatch Grip Deadlift: 4 sets of 5 reps</li>
+                                        </ul>
+                                    </div>
+                                    <div class="workout-day">
+                                        <h6><i class="fas fa-running"></i> Day 3: Conditioning</h6>
+                                        <ul>
+                                            <li>Box Jumps: 4 sets of 8 reps</li>
+                                            <li>Burpees: 4 sets of 10 reps</li>
+                                            <li>Kettlebell Swings: 4 sets of 15 reps</li>
+                                            <li>Sprint Intervals: 8 x 30 seconds</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Meals -->
+        <div id="meals" class="page-section container mt-5" style="display: none;">
+            <div class="section-header">
+                <h2><i class="fas fa-utensils"></i> Nutrition Tracker</h2>
+                <p class="text-muted">Track your meals and maintain a balanced diet</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card meal-form-card">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-plus-circle"></i> Log New Meal</h3>
+                            <form id="meal-form" class="mt-4">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="meal-type" class="form-label">
+                                            <i class="fas fa-clock"></i> Meal Type
+                                        </label>
+                                        <select class="form-select" id="meal-type" required>
+                                            <option value="">Select type</option>
+                                            <option value="breakfast">🌅 Breakfast</option>
+                                            <option value="lunch">☀️ Lunch</option>
+                                            <option value="dinner">🌙 Dinner</option>
+                                            <option value="snack">🍪 Snack</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="meal-name" class="form-label">
+                                            <i class="fas fa-tag"></i> Meal Name
+                                        </label>
+                                        <input type="text" class="form-control" id="meal-name" placeholder="e.g., Grilled Chicken Salad" required>
+                                    </div>
+                                </div>
+                                <div class="row">
+                                    <div class="col-md-3 mb-3">
+                                        <label for="meal-calories" class="form-label">
+                                            <i class="fas fa-fire"></i> Calories
+                                        </label>
+                                        <input type="number" class="form-control" id="meal-calories" required>
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="meal-protein" class="form-label">
+                                            <i class="fas fa-drumstick-bite"></i> Protein (g)
+                                        </label>
+                                        <input type="number" class="form-control" id="meal-protein">
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="meal-carbs" class="form-label">
+                                            <i class="fas fa-bread-slice"></i> Carbs (g)
+                                        </label>
+                                        <input type="number" class="form-control" id="meal-carbs">
+                                    </div>
+                                    <div class="col-md-3 mb-3">
+                                        <label for="meal-fat" class="form-label">
+                                            <i class="fas fa-cheese"></i> Fat (g)
+                                        </label>
+                                        <input type="number" class="form-control" id="meal-fat">
+                                    </div>
+                                </div>
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="fas fa-save"></i> Log Meal
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card nutrition-summary-card">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-chart-pie"></i> Today's Nutrition</h3>
+                            <div class="nutrition-circle">
+                                <div class="circle-container">
+                                    <div class="circle-bg"></div>
+                                    <div class="circle-fill" id="calories-circle" style="--percentage: 0%"></div>
+                                    <div class="circle-text">
+                                        <div class="circle-number" id="today-calories-display">0</div>
+                                        <div class="circle-label">/ 2000 cal</div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="macros-grid mt-4">
+                                <div class="macro-item">
+                                    <div class="macro-icon">🥩</div>
+                                    <div class="macro-content">
+                                        <div class="macro-value" id="today-protein">0g</div>
+                                        <div class="macro-label">Protein</div>
+                                    </div>
+                                </div>
+                                <div class="macro-item">
+                                    <div class="macro-icon">🍞</div>
+                                    <div class="macro-content">
+                                        <div class="macro-value" id="today-carbs">0g</div>
+                                        <div class="macro-label">Carbs</div>
+                                    </div>
+                                </div>
+                                <div class="macro-item">
+                                    <div class="macro-icon">🧈</div>
+                                    <div class="macro-content">
+                                        <div class="macro-value" id="today-fat">0g</div>
+                                        <div class="macro-label">Fat</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card recent-meals-card mt-4">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-history"></i> Today's Meals</h3>
+                            <div id="meals-list" class="meal-list">
+                                <!-- Meals will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- AI Gym Models -->
+        <div id="ai-models" class="page-section container mt-5" style="display: none;">
+            <div class="section-header">
+                <h2><i class="fas fa-robot"></i> AI Gym Intelligence Models</h2>
+                <p class="text-muted">Advanced AI-powered fitness analysis and recommendations</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="ai-models-grid">
+                        <!-- Workout Recommendation AI -->
+                        <div class="ai-model-card">
+                            <div class="model-header">
+                                <div class="model-icon">🏋️</div>
+                                <div class="model-info">
+                                    <h4>Workout Recommender AI</h4>
+                                    <p>Personalized workout plans based on your goals and history</p>
+                                </div>
+                            </div>
+                            <div class="model-actions">
+                                <button class="btn btn-primary btn-sm" onclick="generateWorkoutRecommendation()">
+                                    <i class="fas fa-brain"></i> Get Recommendation
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Progress Prediction AI -->
+                        <div class="ai-model-card">
+                            <div class="model-header">
+                                <div class="model-icon">🔮</div>
+                                <div class="model-info">
+                                    <h4>Progress Predictor AI</h4>
+                                    <p>AI-powered timeline and progress predictions</p>
+                                </div>
+                            </div>
+                            <div class="model-actions">
+                                <button class="btn btn-success btn-sm" onclick="generateProgressPrediction()">
+                                    <i class="fas fa-chart-line"></i> Predict Progress
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Injury Prevention AI -->
+                        <div class="ai-model-card">
+                            <div class="model-header">
+                                <div class="model-icon">🛡️</div>
+                                <div class="model-info">
+                                    <h4>Injury Prevention AI</h4>
+                                    <p>Smart analysis to prevent workout injuries</p>
+                                </div>
+                            </div>
+                            <div class="model-actions">
+                                <button class="btn btn-warning btn-sm" onclick="generateInjuryPrevention()">
+                                    <i class="fas fa-shield-alt"></i> Prevent Injuries
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Muscle Balance AI -->
+                        <div class="ai-model-card">
+                            <div class="model-header">
+                                <div class="model-icon">⚖️</div>
+                                <div class="model-info">
+                                    <h4>Muscle Balance AI</h4>
+                                    <p>Analyze and optimize muscle group development</p>
+                                </div>
+                            </div>
+                            <div class="model-actions">
+                                <button class="btn btn-info btn-sm" onclick="generateMuscleBalance()">
+                                    <i class="fas fa-balance-scale"></i> Analyze Balance
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Recovery Optimization AI -->
+                        <div class="ai-model-card">
+                            <div class="model-header">
+                                <div class="model-icon">🔄</div>
+                                <div class="model-info">
+                                    <h4>Recovery Optimizer AI</h4>
+                                    <p>Optimize recovery for maximum performance</p>
+                                </div>
+                            </div>
+                            <div class="model-actions">
+                                <button class="btn btn-secondary btn-sm" onclick="generateRecoveryOptimization()">
+                                    <i class="fas fa-bed"></i> Optimize Recovery
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Results Display -->
+            <div class="row mt-4">
+                <div class="col-12">
+                    <div class="card ai-results-card" id="ai-results-card" style="display: none;">
+                        <div class="card-body">
+                            <div class="ai-results-header">
+                                <h4 id="ai-results-title">AI Analysis Results</h4>
+                                <button class="btn btn-sm btn-outline-secondary" onclick="closeAIResults()">
+                                    <i class="fas fa-times"></i>
+                                </button>
+                            </div>
+                            <div id="ai-results-loading" class="text-center py-4" style="display: none;">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Analyzing...</span>
+                                </div>
+                                <p class="mt-3">AI is processing your data...</p>
+                            </div>
+                            <div id="ai-results-content" class="ai-results-content">
+                                <!-- AI results will be displayed here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Diet Plan -->
+        <div id="diet-plan" class="page-section container mt-5" style="display: none;">
+            <div class="section-header">
+                <h2><i class="fas fa-brain"></i> AI Diet Planner</h2>
+                <p class="text-muted">Get personalized diet recommendations powered by artificial intelligence</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card diet-plan-card">
+                        <div class="card-body">
+                            <div class="diet-plan-header">
+                                <h3 class="card-title"><i class="fas fa-robot"></i> Personalized Diet Plan</h3>
+                                <button class="btn btn-primary btn-lg" id="generate-diet-plan">
+                                    <i class="fas fa-magic"></i> Generate AI Plan
+                                </button>
+                            </div>
+
+                            <div id="diet-plan-loading" class="text-center py-5" style="display: none;">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">Generating...</span>
+                                </div>
+                                <p class="mt-3">AI is analyzing your profile and creating your perfect diet plan...</p>
+                            </div>
+
+                            <div id="diet-plan-content" class="mt-4">
+                                <!-- Diet plan content will be populated here -->
+                                <div class="sample-diet-plan">
+                                    <div class="diet-plan-section">
+                                        <h4><i class="fas fa-sun"></i> Breakfast Options</h4>
+                                        <div class="meal-options">
+                                            <div class="meal-option">
+                                                <h6>Oatmeal with Berries</h6>
+                                                <p>1 cup oats, 1 cup mixed berries, 1 tbsp honey</p>
+                                                <span class="calories-badge">320 cal</span>
+                                            </div>
+                                            <div class="meal-option">
+                                                <h6>Greek Yogurt Parfait</h6>
+                                                <p>200g Greek yogurt, granola, banana slices</p>
+                                                <span class="calories-badge">280 cal</span>
+                                            </div>
+                                            <div class="meal-option">
+                                                <h6>Avocado Toast</h6>
+                                                <p>2 slices whole grain bread, 1 avocado, 2 eggs</p>
+                                                <span class="calories-badge">350 cal</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="diet-plan-section">
+                                        <h4><i class="fas fa-utensils"></i> Lunch Options</h4>
+                                        <div class="meal-options">
+                                            <div class="meal-option">
+                                                <h6>Grilled Chicken Salad</h6>
+                                                <p>150g chicken breast, mixed greens, cherry tomatoes, cucumber, olive oil dressing</p>
+                                                <span class="calories-badge">380 cal</span>
+                                            </div>
+                                            <div class="meal-option">
+                                                <h6>Quinoa Bowl</h6>
+                                                <p>1 cup cooked quinoa, chickpeas, roasted vegetables, tahini dressing</p>
+                                                <span class="calories-badge">420 cal</span>
+                                            </div>
+                                            <div class="meal-option">
+                                                <h6>Turkey Wrap</h6>
+                                                <p>Whole wheat tortilla, turkey breast, lettuce, tomato, hummus</p>
+                                                <span class="calories-badge">340 cal</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="diet-plan-section">
+                                        <h4><i class="fas fa-moon"></i> Dinner Options</h4>
+                                        <div class="meal-options">
+                                            <div class="meal-option">
+                                                <h6>Baked Salmon</h6>
+                                                <p>200g salmon fillet, steamed broccoli, brown rice, lemon herb sauce</p>
+                                                <span class="calories-badge">450 cal</span>
+                                            </div>
+                                            <div class="meal-option">
+                                                <h6>Stir-Fried Tofu</h6>
+                                                <p>300g firm tofu, mixed vegetables, low-sodium soy sauce, brown rice</p>
+                                                <span class="calories-badge">380 cal</span>
+                                            </div>
+                                            <div class="meal-option">
+                                                <h6>Lean Beef Stir Fry</h6>
+                                                <p>150g lean beef, bell peppers, onions, zucchini, whole wheat noodles</p>
+                                                <span class="calories-badge">410 cal</span>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="diet-plan-section">
+                                        <h4><i class="fas fa-cookie-bite"></i> Snack Options</h4>
+                                        <div class="meal-options">
+                                            <div class="meal-option">
+                                                <h6>Apple with Almond Butter</h6>
+                                                <p>1 medium apple, 1 tbsp almond butter</p>
+                                                <span class="calories-badge">180 cal</span>
+                                            </div>
+                                            <div class="meal-option">
+                                                <h6>Greek Yogurt</h6>
+                                                <p>150g plain Greek yogurt, cinnamon</p>
+                                                <span class="calories-badge">120 cal</span>
+                                            </div>
+                                            <div class="meal-option">
+                                                <h6>Handful of Nuts</h6>
+                                                <p>30g mixed nuts (almonds, walnuts, cashews)</p>
+                                                <span class="calories-badge">200 cal</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card diet-tips-card">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-lightbulb"></i> Nutrition Tips</h3>
+                            <div class="tips-list">
+                                <div class="tip-item">
+                                    <div class="tip-icon">💧</div>
+                                    <div class="tip-content">
+                                        <h6>Stay Hydrated</h6>
+                                        <p>Drink at least 8 glasses of water daily</p>
+                                    </div>
+                                </div>
+                                <div class="tip-item">
+                                    <div class="tip-icon">🥗</div>
+                                    <div class="tip-content">
+                                        <h6>Eat More Veggies</h6>
+                                        <p>Fill half your plate with vegetables</p>
+                                    </div>
+                                </div>
+                                <div class="tip-item">
+                                    <div class="tip-icon">⏰</div>
+                                    <div class="tip-content">
+                                        <h6>Meal Timing</h6>
+                                        <p>Eat every 3-4 hours to maintain energy</p>
+                                    </div>
+                                </div>
+                                <div class="tip-item">
+                                    <div class="tip-icon">⚖️</div>
+                                    <div class="tip-content">
+                                        <h6>Portion Control</h6>
+                                        <p>Use smaller plates to manage portions</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card diet-goals-card mt-4">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-target"></i> Your Goals</h3>
+                            <div class="goals-list">
+                                <div class="goal-item">
+                                    <div class="goal-icon">📊</div>
+                                    <div class="goal-content">
+                                        <h6>Daily Calories</h6>
+                                        <p id="goal-calories">2000 cal</p>
+                                    </div>
+                                </div>
+                                <div class="goal-item">
+                                    <div class="goal-icon">🥩</div>
+                                    <div class="goal-content">
+                                        <h6>Protein Target</h6>
+                                        <p id="goal-protein">150g</p>
+                                    </div>
+                                </div>
+                                <div class="goal-item">
+                                    <div class="goal-icon">🏃</div>
+                                    <div class="goal-content">
+                                        <h6>Activity Level</h6>
+                                        <p id="goal-activity">Moderate</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin -->
+        <div id="admin" class="page-section container mt-5" style="display: none;">
+            <div class="section-header">
+                <h2><i class="fas fa-shield-alt"></i> Admin User Overview</h2>
+                <p class="text-muted">View user accounts, inspect their details, and manage access and privacy from one place.</p>
+            </div>
+
+            <div class="row mb-4">
+                <div class="col-md-4 mb-3">
+                    <div class="card p-3">
+                        <h5 class="h6">Total Users</h5>
+                        <div class="display-6" id="admin-total-users">0</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card p-3">
+                        <h5 class="h6">Admin Accounts</h5>
+                        <div class="display-6" id="admin-total-admins">0</div>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-3">
+                    <div class="card p-3">
+                        <h5 class="h6">Private Profiles</h5>
+                        <div class="display-6" id="admin-private-users">0</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="card p-3">
+                        <h4 class="h5">Registered Users</h4>
+                        <div id="admin-users-list" class="d-flex flex-column mt-3"></div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="card p-3">
+                        <h4 class="h5">User Details</h4>
+                        <div id="admin-user-details" class="mt-3"></div>
+                        <div id="admin-user-activity" class="mt-3">
+                            <h6>Login History</h6>
+                            <div id="admin-login-history" class="small text-muted"></div>
+
+                            <hr />
+                            <h6>Add Workout</h6>
+                            <div class="row g-2">
+                                <div class="col-6"><input id="admin-add-workout-type" class="form-control" placeholder="type (strength)" /></div>
+                                <div class="col-2"><input id="admin-add-workout-duration" class="form-control" placeholder="mins" /></div>
+                                <div class="col-2">
+                                    <select id="admin-add-workout-intensity" class="form-select">
+                                        <option value="low">Low</option>
+                                        <option value="medium" selected>Medium</option>
+                                        <option value="high">High</option>
+                                    </select>
+                                </div>
+                                <div class="col-2"><button class="btn btn-sm btn-primary w-100" id="admin-add-workout-btn">Add</button></div>
+                            </div>
+
+                            <hr />
+                            <h6>Add Meal</h6>
+                            <div class="row g-2">
+                                <div class="col-4"><input id="admin-add-meal-name" class="form-control" placeholder="meal name" /></div>
+                                <div class="col-2"><input id="admin-add-meal-calories" class="form-control" placeholder="cal" /></div>
+                                <div class="col-2"><input id="admin-add-meal-protein" class="form-control" placeholder="P" /></div>
+                                <div class="col-2"><input id="admin-add-meal-carbs" class="form-control" placeholder="C" /></div>
+                                <div class="col-2"><button class="btn btn-sm btn-primary w-100" id="admin-add-meal-btn">Add</button></div>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label for="admin-role-select" class="form-label">Role</label>
+                            <select id="admin-role-select" class="form-select mb-3">
+                                <option value="user">User</option>
+                                <option value="admin">Admin</option>
+                            </select>
+                            <label for="admin-privacy-select" class="form-label">Privacy Control</label>
+                            <select id="admin-privacy-select" class="form-select">
+                                <option value="private">Private</option>
+                                <option value="public">Public</option>
+                            </select>
+                            <button class="btn btn-primary mt-3" id="admin-save-privacy">Save Changes</button>
+                            <div class="mt-3 d-flex gap-2">
+                                <button class="btn btn-warning" id="admin-suspend-btn">Suspend</button>
+                                <button class="btn btn-success" id="admin-reactivate-btn">Reactivate</button>
+                                <button class="btn btn-danger" id="admin-delete-btn">Delete User</button>
+                            </div>
+                            <div class="mt-3">
+                                <button class="btn btn-outline-secondary" id="admin-view-logs">View Audit Logs</button>
+                                <div id="admin-audit-logs" class="mt-3" style="max-height:300px; overflow:auto;"></div>
+                                <div id="admin-audit-pagination" class="mt-2 d-flex justify-content-between align-items-center"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile -->
+        <div id="profile" class="page-section container mt-5" style="display: none;">
+            <div class="section-header">
+                <h2><i class="fas fa-user"></i> User Profile</h2>
+                <p class="text-muted">Manage your personal information and fitness goals</p>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="card profile-form-card">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-edit"></i> Personal Information</h3>
+                            <form id="profile-form" class="mt-4">
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="profile-name" class="form-label">
+                                            <i class="fas fa-user-tag"></i> Full Name
+                                        </label>
+                                        <input type="text" class="form-control" id="profile-name">
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="profile-email" class="form-label">
+                                            <i class="fas fa-envelope"></i> Email
+                                        </label>
+                                        <input type="email" class="form-control" id="profile-email" readonly>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-4 mb-3">
+                                        <label for="profile-age" class="form-label">
+                                            <i class="fas fa-birthday-cake"></i> Age
+                                        </label>
+                                        <input type="number" class="form-control" id="profile-age">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="profile-weight" class="form-label">
+                                            <i class="fas fa-weight"></i> Weight (kg)
+                                        </label>
+                                        <input type="number" class="form-control" id="profile-weight">
+                                    </div>
+                                    <div class="col-md-4 mb-3">
+                                        <label for="profile-height" class="form-label">
+                                            <i class="fas fa-ruler-vertical"></i> Height (cm)
+                                        </label>
+                                        <input type="number" class="form-control" id="profile-height">
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-md-6 mb-3">
+                                        <label for="profile-goal" class="form-label">
+                                            <i class="fas fa-bullseye"></i> Fitness Goal
+                                        </label>
+                                        <select class="form-select" id="profile-goal">
+                                            <option value="weight-loss">📉 Weight Loss</option>
+                                            <option value="muscle-gain">💪 Muscle Gain</option>
+                                            <option value="maintenance">⚖️ Maintenance</option>
+                                            <option value="endurance">🏃 Endurance</option>
+                                        </select>
+                                    </div>
+                                    <div class="col-md-6 mb-3">
+                                        <label for="profile-activity" class="form-label">
+                                            <i class="fas fa-running"></i> Activity Level
+                                        </label>
+                                        <select class="form-select" id="profile-activity">
+                                            <option value="sedentary">🪑 Sedentary</option>
+                                            <option value="light">🚶 Light</option>
+                                            <option value="moderate">🏃 Moderate</option>
+                                            <option value="active">💪 Very Active</option>
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="d-flex justify-content-between align-items-center mb-3">
+                                    <button type="button" id="calculate-bmi-btn" class="btn btn-warning btn-lg">
+                                        <i class="fas fa-calculator"></i> Calculate BMI
+                                    </button>
+                                    <span id="bmi-hint" class="text-muted">Enter weight and height, then calculate BMI.</span>
+                                </div>
+
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-save"></i> Update Profile
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="card profile-stats-card">
+                        <div class="card-body text-center">
+                            <div class="profile-avatar">
+                                <i class="fas fa-user-circle"></i>
+                            </div>
+                            <h4 id="profile-display-name">User</h4>
+                            <p class="text-muted" id="profile-display-goal">Fitness Enthusiast</p>
+
+                            <div class="stats-overview mt-4">
+                                <div class="stat-row">
+                                    <div class="stat-col">
+                                        <div class="stat-value" id="profile-weight-display">--</div>
+                                        <div class="stat-unit">kg</div>
+                                        <div class="stat-label">Weight</div>
+                                    </div>
+                                    <div class="stat-col">
+                                        <div class="stat-value" id="profile-bmi">--</div>
+                                        <div class="stat-unit">BMI</div>
+                                        <div class="stat-label">Index</div>
+                                    </div>
+                                    <div class="stat-col">
+                                        <div class="stat-value" id="profile-age-display">--</div>
+                                        <div class="stat-unit">yrs</div>
+                                        <div class="stat-label">Age</div>
+                                    </div>
+                                </div>
+                                <div class="mt-3">
+                                    <p id="profile-bmi-category" class="text-muted mb-0">BMI category will appear here.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="card achievements-card mt-4">
+                        <div class="card-body">
+                            <h3 class="card-title"><i class="fas fa-trophy"></i> Achievements</h3>
+                            <div class="achievements-list">
+                                <div class="achievement-item locked">
+                                    <div class="achievement-icon">🏃</div>
+                                    <div class="achievement-content">
+                                        <h6>First Workout</h6>
+                                        <p>Complete your first logged workout</p>
+                                    </div>
+                                </div>
+                                <div class="achievement-item locked">
+                                    <div class="achievement-icon">🔥</div>
+                                    <div class="achievement-content">
+                                        <h6>Calorie Crusher</h6>
+                                        <p>Burn 1000 calories in a week</p>
+                                    </div>
+                                </div>
+                                <div class="achievement-item locked">
+                                    <div class="achievement-icon">🥗</div>
+                                    <div class="achievement-content">
+                                        <h6>Nutrition Master</h6>
+                                        <p>Log meals for 7 consecutive days</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="node_modules/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Axios -->
+    <script src="node_modules/axios/dist/axios.min.js"></script>
+    <!-- App JS -->
+    <script src="js/app.js"></script>
+</body>
+</html>
